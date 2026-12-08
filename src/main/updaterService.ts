@@ -65,7 +65,19 @@ export async function checkRemoteUpdate(feedUrl: string): Promise<UpdateCheckRes
   }
 
   try {
-    const data = await fetchJson(trimmed);
+    let data: Record<string, unknown>;
+    try {
+      data = await fetchJson(trimmed);
+    } catch (firstErr) {
+      // 如果使用 api.github.com 遇到 403 限流（常见于代理共享 IP），自动回退到免限流的 raw latest.json
+      const ghMatch = /^https?:\/\/api\.github\.com\/repos\/([^/]+)\/([^/]+)\/releases\/latest/i.exec(trimmed);
+      if (ghMatch) {
+        const rawFallback = `https://raw.githubusercontent.com/${ghMatch[1]}/${ghMatch[2]}/main/latest.json`;
+        data = await fetchJson(rawFallback);
+      } else {
+        throw firstErr;
+      }
+    }
     // 兼容标准 latest.json 与 GitHub Releases API (/releases/latest)
     let remoteVersion = '';
     let notes = '';

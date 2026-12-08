@@ -31,7 +31,7 @@ const DEFAULT_APPEARANCE: AppearanceConfig = {
   lockLayout: false,
   launchAtLogin: true,
   explorerThumbnails: true,
-  updateFeedUrl: 'https://api.github.com/repos/xiguaguagua0520-sketch/LiquidDesk/releases/latest'
+  updateFeedUrl: 'https://raw.githubusercontent.com/xiguaguagua0520-sketch/LiquidDesk/main/latest.json'
 };
 
 const ACCENT_PALETTE = ['#60A5FA', '#34D399', '#F59E0B', '#C084FC', '#F472B6', '#38BDF8'];
