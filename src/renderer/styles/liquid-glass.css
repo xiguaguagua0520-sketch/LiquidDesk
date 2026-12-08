@@ -1,0 +1,824 @@
+:root {
+  --lg-surface: rgba(255, 255, 255, var(--user-opacity, 0.16));
+  --lg-modal-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.46) 0%, rgba(238, 251, 255, 0.32) 55%, rgba(236, 253, 248, 0.30) 100%);
+  --lg-sidebar-surface: rgba(255, 255, 255, 0.2);
+  --lg-group-surface: rgba(255, 255, 255, 0.24);
+  --lg-capsule-surface: rgba(255, 255, 255, 0.34);
+  --lg-capsule-hover: rgba(255, 255, 255, 0.58);
+  --lg-divider: rgba(0, 0, 0, 0.06);
+  --lg-rim-start: rgba(255, 255, 255, 0.98);
+  --lg-rim-mid: rgba(255, 255, 255, 0.42);
+  --lg-rim-end: rgba(255, 255, 255, 0.88);
+  --lg-text: #111827;
+  --lg-text-secondary: rgba(17, 24, 39, 0.76);
+  --lg-text-tertiary: rgba(17, 24, 39, 0.56);
+  --lg-text-shadow: none;
+  --lg-accent: #0ea5e9;
+  --lg-accent-soft: rgba(14, 165, 233, 0.15);
+  --lg-danger: #ff3b30;
+  --lg-warn: #ff9500;
+  --lg-ok: #34c759;
+  --lg-tile-hover: rgba(255, 255, 255, 0.34);
+  --lg-tile-selected: rgba(14, 165, 233, 0.16);
+  --lg-popover-bg: rgba(255, 255, 255, 0.72);
+  --lg-badge-bg: rgba(255, 255, 255, 0.48);
+  --lg-badge-border: rgba(255, 255, 255, 0.7);
+  --lg-text-halo: none;
+  --glass-radius: 24px;
+  --glass-specular-opacity: 0.92;
+}
+
+/* 1. Crystal Light（默认高透晶莹亮白液态玻璃） */
+[data-preset='crystal'] {
+  --lg-surface: rgba(255, 255, 255, var(--user-opacity, 0.16));
+  --lg-modal-surface: linear-gradient(155deg, rgba(255, 255, 255, 0.46) 0%, rgba(238, 251, 255, 0.32) 55%, rgba(236, 253, 248, 0.30) 100%);
+  --lg-sidebar-surface: rgba(255, 255, 255, 0.2);
+  --lg-group-surface: rgba(255, 255, 255, 0.24);
+  --lg-capsule-surface: rgba(255, 255, 255, 0.34);
+  --lg-capsule-hover: rgba(255, 255, 255, 0.58);
+  --lg-divider: rgba(0, 0, 0, 0.06);
+  --lg-rim-start: rgba(255, 255, 255, 0.98);
+  --lg-rim-mid: rgba(255, 255, 255, 0.44);
+  --lg-rim-end: rgba(255, 255, 255, 0.9);
+  --lg-text: #111827;
+  --lg-text-secondary: rgba(17, 24, 39, 0.76);
+  --lg-text-tertiary: rgba(17, 24, 39, 0.56);
+  --lg-text-shadow: none;
+  --lg-accent: #0ea5e9;
+  --lg-accent-soft: rgba(14, 165, 233, 0.15);
+  --lg-tile-hover: rgba(255, 255, 255, 0.34);
+  --lg-tile-selected: rgba(14, 165, 233, 0.16);
+  --lg-popover-bg: rgba(255, 255, 255, 0.72);
+  --lg-badge-bg: rgba(255, 255, 255, 0.48);
+  --lg-badge-border: rgba(255, 255, 255, 0.72);
+  --lg-text-halo: none;
+}
+
+/* 2. Glacier Ice（高透冰蓝液态玻璃） */
+[data-preset='aurora'] {
+  --lg-surface: rgba(226, 242, 255, var(--user-opacity, 0.18));
+  --lg-modal-surface: linear-gradient(155deg, rgba(235, 247, 255, 0.44) 0%, rgba(220, 238, 255, 0.32) 100%);
+  --lg-sidebar-surface: rgba(255, 255, 255, 0.22);
+  --lg-group-surface: rgba(255, 255, 255, 0.26);
+  --lg-capsule-surface: rgba(255, 255, 255, 0.36);
+  --lg-capsule-hover: rgba(255, 255, 255, 0.6);
+  --lg-divider: rgba(15, 23, 42, 0.07);
+  --lg-rim-start: rgba(255, 255, 255, 0.98);
+  --lg-rim-mid: rgba(186, 230, 253, 0.54);
+  --lg-rim-end: rgba(196, 228, 255, 0.9);
+  --lg-text: #0f172a;
+  --lg-text-secondary: rgba(15, 23, 42, 0.76);
+  --lg-text-tertiary: rgba(15, 23, 42, 0.56);
+  --lg-text-shadow: none;
+  --lg-accent: #007aff;
+  --lg-accent-soft: rgba(0, 122, 255, 0.18);
+  --lg-tile-hover: rgba(255, 255, 255, 0.36);
+  --lg-tile-selected: rgba(0, 122, 255, 0.18);
+  --lg-popover-bg: rgba(244, 250, 255, 0.74);
+  --lg-badge-bg: rgba(255, 255, 255, 0.5);
+  --lg-badge-border: rgba(255, 255, 255, 0.72);
+  --lg-text-halo: none;
+}
+
+/* 3. Dark Smoked Obsidian（可选深邃烟熏暗色） */
+[data-preset='obsidian'] {
+  --lg-surface: rgba(18, 20, 28, var(--user-opacity, 0.34));
+  --lg-modal-surface: rgba(24, 26, 34, 0.82);
+  --lg-sidebar-surface: rgba(255, 255, 255, 0.07);
+  --lg-group-surface: rgba(255, 255, 255, 0.08);
+  --lg-capsule-surface: rgba(255, 255, 255, 0.14);
+  --lg-capsule-hover: rgba(255, 255, 255, 0.24);
+  --lg-divider: rgba(255, 255, 255, 0.12);
+  --lg-rim-start: rgba(255, 255, 255, 0.62);
+  --lg-rim-mid: rgba(255, 255, 255, 0.1);
+  --lg-rim-end: rgba(255, 255, 255, 0.32);
+  --lg-text: #f5f5f7;
+  --lg-text-secondary: rgba(245, 245, 247, 0.72);
+  --lg-text-tertiary: rgba(245, 245, 247, 0.48);
+  --lg-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --lg-accent: #0a84ff;
+  --lg-accent-soft: rgba(10, 132, 255, 0.26);
+  --lg-tile-hover: rgba(255, 255, 255, 0.14);
+  --lg-tile-selected: rgba(10, 132, 255, 0.28);
+  --lg-popover-bg: rgba(28, 30, 38, 0.88);
+  --lg-badge-bg: rgba(255, 255, 255, 0.14);
+  --lg-badge-border: rgba(255, 255, 255, 0.18);
+  --lg-text-halo: none;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Segoe UI Variable Display', 'Microsoft YaHei UI', sans-serif;
+  color: var(--lg-text);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  user-select: text;
+}
+
+/* 外层紧贴玻璃轮廓，彻底消除外围矩形阴影/淡底 */
+.lg-window-frame {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+}
+
+/* 核心 Apple Liquid Glass 容器 */
+.lg-glass {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--glass-radius);
+  background: var(--lg-surface);
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  box-shadow:
+    inset 0 1.5px 2px rgba(255, 255, 255, calc(var(--glass-specular-opacity) * 0.88)),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.35),
+    inset 0 0 22px rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    box-shadow 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-glass.lg-glass-modal {
+  background: var(--lg-modal-surface);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+}
+
+/* 135° 连续定向菲涅尔高光环（mask-composite: exclude 消除四边接缝） */
+.lg-glass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(
+    135deg,
+    var(--lg-rim-start) 0%,
+    var(--lg-rim-mid) 36%,
+    rgba(255, 255, 255, 0.04) 62%,
+    var(--lg-rim-end) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: calc(0.45 + var(--glass-specular-opacity) * 0.55);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 极细腻光标追光（静息不可见，悬停轻柔泛光） */
+.lg-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: var(--hover-active, 0);
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 255, 255, calc(var(--glass-specular-opacity) * 0.14)),
+    transparent 65%
+  );
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.lg-glass > * {
+  position: relative;
+  z-index: 1;
+}
+
+.lg-glass.drag-over::before {
+  padding: 2px;
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 52%, #14b8a6 100%);
+  opacity: 1;
+}
+
+.lg-glass.drag-over {
+  box-shadow: inset 0 0 28px rgba(14, 165, 233, 0.22);
+}
+
+/* 统一液态玻璃微标签（计数、盒子标签、快捷提示） */
+.lg-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--lg-text-secondary);
+  background: var(--lg-badge-bg);
+  border: 1px solid var(--lg-badge-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  flex-shrink: 0;
+  line-height: 1.4;
+}
+
+/* 静息克制的整合式顶部工具胶囊（macOS Tahoe 风格） */
+.lg-toolbar-capsule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--lg-capsule-surface);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  box-shadow:
+    0 4px 12px -4px rgba(0, 0, 0, 0.16),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.45);
+}
+
+.lg-toolbar-capsule::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.35) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-tool-btn {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--lg-text-secondary);
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.lg-tool-btn:hover {
+  background: rgba(255, 255, 255, 0.22);
+  color: var(--lg-text);
+}
+
+.lg-tool-btn:active {
+  transform: scale(0.92);
+}
+
+.lg-tool-btn.active {
+  background: var(--lg-accent);
+  color: #ffffff;
+}
+
+/* 悬浮液态透镜胶囊（用于临时盒底部动作条 & 状态提示） */
+.lg-float-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  background: var(--lg-capsule-surface);
+  backdrop-filter: blur(20px) saturate(190%);
+  -webkit-backdrop-filter: blur(20px) saturate(190%);
+  box-shadow:
+    0 8px 24px -6px rgba(0, 0, 0, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.48);
+}
+
+.lg-float-pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.12) 55%,
+    rgba(255, 255, 255, 0.4) 100%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* 通用液态胶囊按钮 */
+.lg-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: none;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--lg-text);
+  background: var(--lg-capsule-surface);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  box-shadow:
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.48),
+    0 2px 8px -2px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  transition: background 0.16s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease;
+}
+
+.lg-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.12));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-btn:hover:not(:disabled) {
+  background: var(--lg-capsule-hover);
+}
+
+.lg-btn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.lg-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+.lg-btn-accent {
+  background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 62%, #14b8a6 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 6px 18px -4px rgba(14, 165, 233, 0.42);
+}
+
+.lg-btn-accent:hover:not(:disabled) {
+  background: linear-gradient(135deg, #56ccf2 0%, #22b8f0 62%, #2dd4bf 100%);
+}
+
+/* macOS Tahoe 同心悬浮侧边栏（16px 同心圆角） */
+.lg-sidebar {
+  position: relative;
+  width: 204px;
+  margin: 10px 0 10px 10px;
+  padding: 12px 10px;
+  border-radius: calc(var(--glass-radius) - 8px);
+  background: var(--lg-sidebar-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.lg-sidebar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.36), rgba(255, 255, 255, 0.06));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--lg-text-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.lg-nav-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--lg-text);
+}
+
+.lg-nav-item.active {
+  background: var(--lg-accent-soft);
+  color: var(--lg-text);
+  box-shadow: inset 0 0 0 1px rgba(14, 165, 233, 0.35);
+}
+
+[data-preset='crystal'] .lg-nav-item.active {
+  color: #0284c7;
+}
+
+/* macOS / iOS 柔和分组列表 */
+.lg-group {
+  position: relative;
+  border-radius: 16px;
+  background: var(--lg-group-surface);
+  overflow: hidden;
+}
+
+.lg-group::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.06));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-row {
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lg-row + .lg-row {
+  border-top: 1px solid var(--lg-divider);
+}
+
+.lg-section-title {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--lg-text-secondary);
+  padding: 0 4px 6px;
+}
+
+/* Apple 分段控制条 */
+.lg-segmented {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  gap: 2px;
+}
+
+[data-preset='obsidian'] .lg-segmented {
+  background: rgba(120, 120, 128, 0.22);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.lg-seg-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--lg-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-seg-btn.active {
+  background: rgba(255, 255, 255, 0.78);
+  color: #111827;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08), inset 0 0.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+[data-preset='obsidian'] .lg-seg-btn.active {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2), inset 0 0.5px 0 rgba(255, 255, 255, 0.55);
+}
+
+/* 输入框 & 下拉框 */
+.lg-input {
+  background: rgba(255, 255, 255, 0.36);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 10px;
+  color: var(--lg-text);
+  padding: 6px 10px;
+  font-size: 12.5px;
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.lg-input:focus {
+  border-color: var(--lg-accent);
+  background: rgba(255, 255, 255, 0.62);
+}
+
+select.lg-input option {
+  background-color: #ffffff;
+  color: #1d1d1f;
+}
+
+[data-preset='obsidian'] .lg-input {
+  background: rgba(120, 120, 128, 0.18);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+[data-preset='obsidian'] .lg-input:focus {
+  background: rgba(120, 120, 128, 0.28);
+}
+
+[data-preset='obsidian'] select.lg-input option {
+  background-color: #262c3a;
+  color: #ffffff;
+}
+
+/* Apple 滑动开关 */
+.lg-switch {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 38px;
+  height: 22px;
+  border-radius: 999px;
+  background: rgba(120, 120, 128, 0.32);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: background 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.lg-switch::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-switch:checked {
+  background: #30d158;
+  border-color: transparent;
+}
+
+.lg-switch:checked::after {
+  transform: translateX(16px);
+}
+
+/* 拖拽区与滚动条 */
+.drag-region {
+  -webkit-app-region: drag;
+}
+
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+.lg-scroll {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.lg-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.lg-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.lg-scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.16);
+  border-radius: 999px;
+}
+
+.lg-scroll:hover::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.28);
+}
+
+[data-preset='obsidian'] .lg-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* 桌面图标瓷砖 */
+.lg-tile {
+  position: relative;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  transition: background 0.16s ease, transform 0.16s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.lg-tile:hover {
+  background: var(--lg-tile-hover);
+  transform: translateY(-1px);
+}
+
+.lg-tile.selected {
+  background: var(--lg-tile-selected);
+  border-color: rgba(14, 165, 233, 0.55);
+}
+
+.tile-label {
+  color: var(--lg-text);
+  text-shadow: var(--lg-text-halo);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.3;
+  word-break: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-align: center;
+}
+
+/* 弹出浮层（右键菜单、快速属性、Toast） */
+.lg-popover {
+  position: relative;
+  background: var(--lg-popover-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-radius: 14px;
+  box-shadow:
+    0 18px 40px -8px rgba(0, 0, 0, 0.36),
+    inset 0 0.5px 0 rgba(255, 255, 255, 0.45);
+  color: var(--lg-text);
+}
+
+.lg-popover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.08));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.lg-menu-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+  background: transparent;
+  border: none;
+  color: var(--lg-text);
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+}
+
+.lg-menu-item:hover:not(:disabled) {
+  background: var(--lg-accent);
+  color: #ffffff;
+}
+
+.lg-menu-item:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+/* 偏好设置正常实体不透明浅色界面（无透明/无背景模糊） */
+.lg-settings-solid {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: row;
+  background: #f5f7fa;
+  color: #0f172a;
+  overflow: hidden;
+  --lg-surface: #f5f7fa;
+  --lg-modal-surface: #f5f7fa;
+  --lg-sidebar-surface: #edf2f7;
+  --lg-group-surface: #ffffff;
+  --lg-capsule-surface: #ffffff;
+  --lg-capsule-hover: #f1f5f9;
+  --lg-divider: #e2e8f0;
+  --lg-text: #0f172a;
+  --lg-text-secondary: #475569;
+  --lg-text-tertiary: #64748b;
+  --lg-text-shadow: none;
+  --lg-text-halo: none;
+  --lg-accent: #0ea5e9;
+  --lg-accent-soft: rgba(14, 165, 233, 0.12);
+  --lg-badge-bg: #f1f5f9;
+  --lg-badge-border: #cbd5e1;
+  --lg-popover-bg: #ffffff;
+}
+
+.lg-settings-solid .lg-sidebar {
+  margin: 0;
+  border-radius: 0;
+  border-right: 1px solid #e2e8f0;
+  background: #edf2f7;
+}
+
+.lg-settings-solid .lg-sidebar::before,
+.lg-settings-solid .lg-group::before,
+.lg-settings-solid .lg-toolbar-capsule::before,
+.lg-settings-solid .lg-btn::before {
+  display: none;
+}
+
+.lg-settings-solid .lg-group {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.lg-settings-solid .lg-input {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: none;
+}
+
+.lg-settings-solid .lg-input:focus {
+  border-color: #0ea5e9;
+  background: #ffffff;
+}
+
+.lg-settings-solid .lg-btn {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  backdrop-filter: none;
+}
+
+.lg-settings-solid .lg-btn:hover:not(:disabled) {
+  background: #f1f5f9;
+}
+
+.lg-settings-solid .lg-btn-accent {
+  border: none;
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #ffffff;
+}
+
+.lg-settings-solid .lg-toolbar-capsule {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+  backdrop-filter: none;
+}
+
+.lg-settings-solid .lg-segmented {
+  background: #e2e8f0;
+  box-shadow: none;
+}
+
+.lg-settings-solid .lg-seg-btn.active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+}

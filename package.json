@@ -1,0 +1,89 @@
+{
+  "name": "liquiddesk",
+  "version": "1.0.0",
+  "author": "xiguaguagua0520-sketch",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xiguaguagua0520-sketch/LiquidDesk.git"
+  },
+  "description": "Liquid Glass desktop icon and temporary folder manager for Windows 11",
+  "main": "dist-electron/main/index.js",
+  "private": true,
+  "scripts": {
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "dev": "concurrently -k \"vite --port 5173\" \"wait-on http://localhost:5173 && npm run build:main && node -e \\\"process.env.VITE_DEV_SERVER_URL='http://localhost:5173'; require('child_process').spawn(require('electron'), ['.'], { stdio: 'inherit', env: process.env }).on('exit', c => process.exit(c ?? 0))\\\"\"",
+    "start": "npm run build && electron .",
+    "smoke": "npm run build && electron . --smoke-test",
+    "pack": "npm run build && electron-builder --win nsis --x64",
+    "pack:portable": "npm run build && electron-builder --win portable --x64"
+  },
+  "dependencies": {
+    "chokidar": "^3.6.0",
+    "koffi": "^2.9.0",
+    "lucide-react": "^0.468.0",
+    "pdfjs-dist": "^4.10.38",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.0",
+    "wait-on": "^8.0.2"
+  },
+  "build": {
+    "appId": "com.liquiddesk.app",
+    "productName": "LiquidDesk",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "native/LiquidThumbProvider",
+        "to": "native/LiquidThumbProvider",
+        "filter": [
+          "LiquidThumbProvider.dll",
+          "register.ps1",
+          "unregister.ps1"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/app-icon.ico",
+      "signAndEditExecutable": false,
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "deleteAppDataOnUninstall": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LiquidDesk",
+      "artifactName": "LiquidDesk-Setup-${version}.exe"
+    }
+  }
+}
