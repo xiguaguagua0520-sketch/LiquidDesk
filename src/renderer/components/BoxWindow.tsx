@@ -985,10 +985,6 @@ export default function BoxWindow({ config, boxId }: BoxWindowProps) {
   const handleSaveQuickConfig = async () => {
     const nextPath = (draftPath.trim() || box.folderPath).trim();
     const nextArchive = draftArchivePath.trim();
-    if (/^c:/i.test(nextPath) || (nextArchive && /^c:/i.test(nextArchive))) {
-      showToast('自定义路径与归档路径不能设置在 C 盘');
-      return;
-    }
     try {
       await window.deskApi.updateBox(box.id, {
         title: draftTitle.trim() || box.title,
@@ -1004,7 +1000,7 @@ export default function BoxWindow({ config, boxId }: BoxWindowProps) {
       setQuickConfigOpen(false);
       showToast('盒子设置已保存');
     } catch (err) {
-      showToast(err instanceof Error ? err.message : '保存失败，路径不能放在 C 盘');
+      showToast(err instanceof Error ? err.message : '保存失败');
     }
   };
 

@@ -143,14 +143,16 @@ async function run() {
     fs.writeFileSync(path.join(scFolderNested, 'AppA.lnk'), 'stub', 'utf-8');
     assert.equal(matcher.isShortcutOnlyFolder(scFolderNested), false);
 
-    // 10. 测试非 C 盘策略校验
+    // 10. 测试自定义路径无盘符限制 + 默认优先 D:\LiquidDesk
     assert.equal(pathPolicy.isSystemDrivePath('C:\\Users\\test'), true);
     assert.equal(pathPolicy.isSystemDrivePath('c:/temp'), true);
     assert.equal(pathPolicy.isSystemDrivePath('E:\\LiquidDesk'), false);
-    assert.throws(() => pathPolicy.assertNonSystemDrivePath('C:\\forbidden'));
-    assert.equal(pathPolicy.assertNonSystemDrivePath('E:\\LiquidDesk'), 'E:\\LiquidDesk');
+    assert.equal(pathPolicy.assertNonSystemDrivePath('C:\\MyDesk'), 'C:\\MyDesk');
+    assert.equal(pathPolicy.assertNonSystemDrivePath('D:\\LiquidDesk'), 'D:\\LiquidDesk');
     const defaultRoot = pathPolicy.getDefaultNonSystemRoot();
-    assert.equal(pathPolicy.isSystemDrivePath(defaultRoot), false);
+    if (fs.existsSync('D:\\')) {
+      assert.equal(defaultRoot, 'D:\\LiquidDesk');
+    }
 
     console.log(JSON.stringify({ ok: true, testsPassed: 44, defaultRoot }));
   } finally {

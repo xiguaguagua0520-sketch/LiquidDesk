@@ -153,10 +153,6 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
       flash('请输入盒子名称');
       return;
     }
-    if (newPath.trim() && /^c:/i.test(newPath.trim())) {
-      flash('自定义路径不能设置在 C 盘，请选择其他磁盘');
-      return;
-    }
     try {
       await window.deskApi.createBox({
         title: newTitle.trim(),
@@ -170,7 +166,7 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
       setNewPath('');
       flash('已创建新的液态玻璃盒子');
     } catch (err) {
-      flash(err instanceof Error ? err.message : '路径设置失败，不能放在 C 盘');
+      flash(err instanceof Error ? err.message : '路径设置失败');
     }
   };
 
@@ -179,10 +175,6 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
     const paths = extractDroppedPaths(e.dataTransfer);
     if (paths.length === 0) return;
     const first = paths[0];
-    if (/^c:/i.test(first.trim())) {
-      flash('不能绑定 C 盘文件夹，请拖入 D 盘或 E 盘等其他磁盘文件夹');
-      return;
-    }
     const folderName = first.split(/[\\/]+/).filter(Boolean).pop() || '自定义目录';
     await window.deskApi.createBox({
       title: folderName,
@@ -361,10 +353,6 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
                           onClick={async () => {
                             const picked = await window.deskApi.pickFolder(dataRootDraft);
                             if (picked) {
-                              if (/^c:/i.test(picked.trim())) {
-                                flash('自定义路径不能设置在 C 盘，请选择其他磁盘');
-                                return;
-                              }
                               setDataRootDraft(picked);
                               await window.deskApi.setRoots({ dataRoot: picked });
                               flash('已更新默认收纳根目录');
@@ -392,10 +380,6 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
                           onClick={async () => {
                             const picked = await window.deskApi.pickFolder(tempRootDraft);
                             if (picked) {
-                              if (/^c:/i.test(picked.trim())) {
-                                flash('自定义路径不能设置在 C 盘，请选择其他磁盘');
-                                return;
-                              }
                               setTempRootDraft(picked);
                               await window.deskApi.setRoots({ defaultTempRoot: picked });
                               flash('已更新默认临时根目录');
@@ -569,10 +553,6 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
                             onClick={async () => {
                               const picked = await window.deskApi.pickFolder(box.folderPath);
                               if (picked) {
-                                if (/^c:/i.test(picked.trim())) {
-                                  flash('自定义路径不能设置在 C 盘，请选择其他磁盘');
-                                  return;
-                                }
                                 await window.deskApi.updateBox(box.id, { folderPath: picked });
                                 flash(`已更改「${box.title}」路径`);
                               }

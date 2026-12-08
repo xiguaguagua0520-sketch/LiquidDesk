@@ -267,45 +267,16 @@ export class ConfigStore {
       const rawText = fs.readFileSync(filePath, 'utf-8');
       const parsed = JSON.parse(rawText) as Partial<AppConfig>;
       const fallbackRoot = getDefaultNonSystemRoot();
-      let migratedFromC = false;
-
-      let dataRoot = parsed.dataRoot || fallbackRoot;
-      if (isSystemDrivePath(dataRoot)) {
-        dataRoot = fallbackRoot;
-        migratedFromC = true;
-      }
-
-      let defaultTempRoot = parsed.defaultTempRoot || path.join(dataRoot, '临时文件');
-      if (isSystemDrivePath(defaultTempRoot)) {
-        defaultTempRoot = path.join(dataRoot, '临时文件');
-        migratedFromC = true;
-      }
+      const dataRoot = parsed.dataRoot || fallbackRoot;
+      const defaultTempRoot = parsed.defaultTempRoot || path.join(dataRoot, '临时文件');
+      const migratedFromC = false;
 
       const appearance: AppearanceConfig = {
         ...DEFAULT_APPEARANCE,
         ...(parsed.appearance || {})
       };
       const boxes = Array.isArray(parsed.boxes)
-        ? parsed.boxes.map((b, idx) => {
-            const box = normalizeBox(b, idx, dataRoot, defaultTempRoot);
-            if (isSystemDrivePath(box.folderPath)) {
-              const sub =
-                box.id === 'box-shortcuts'
-                  ? '常用快捷'
-                  : box.id === 'box-work'
-                  ? '工作文档'
-                  : box.id === 'box-temp'
-                  ? '临时文件'
-                  : box.title.replace(/[\\/:*?"<>|]/g, '_').trim() || box.id;
-              box.folderPath = path.join(dataRoot, sub);
-              migratedFromC = true;
-            }
-            if (box.archivePath && isSystemDrivePath(box.archivePath)) {
-              box.archivePath = path.join(dataRoot, '已归档临时文件');
-              migratedFromC = true;
-            }
-            return box;
-          })
+        ? parsed.boxes.map((b, idx) => normalizeBox(b, idx, dataRoot, defaultTempRoot))
         : createInitialConfig().boxes;
       const defaultOrg = createDefaultAutoOrganize(boxes);
       const autoOrganize: AutoOrganizeConfig = {

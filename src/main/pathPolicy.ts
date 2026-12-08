@@ -17,7 +17,9 @@ export function isSystemDrivePath(targetPath: string): boolean {
 
 export function listNonSystemDrives(): string[] {
   const drives: string[] = [];
-  for (let code = 68; code <= 90; code += 1) {
+  // 优先推荐 D 盘，其余盘符依次列出（含 C 盘，自定义路径不限制盘符）
+  const order = [68, ...Array.from({ length: 22 }, (_, i) => 69 + i), 67];
+  for (const code of order) {
     const root = `${String.fromCharCode(code)}:\\`;
     try {
       if (fs.existsSync(root)) {
@@ -31,37 +33,21 @@ export function listNonSystemDrives(): string[] {
 }
 
 export function getDefaultNonSystemRoot(): string {
-  const drives = listNonSystemDrives();
-  if (drives.length === 0) {
+  // 默认优先使用 D:\LiquidDesk；若无 D 盘则回退到其他可用非系统盘或 C:\LiquidDesk
+  if (fs.existsSync('D:\\')) {
     return 'D:\\LiquidDesk';
   }
-
-  let bestDrive = drives[0];
-  let bestFreeBytes = -1;
-
-  for (const drive of drives) {
-    try {
-      const stat = fs.statfsSync(drive);
-      const freeBytes = Number(stat.bavail) * Number(stat.bsize);
-      if (freeBytes > bestFreeBytes) {
-        bestFreeBytes = freeBytes;
-        bestDrive = drive;
-      }
-    } catch {
-      // 忽略 statfs 失败
-    }
+  const drives = listNonSystemDrives();
+  if (drives.length > 0) {
+    return path.join(drives[0], 'LiquidDesk');
   }
-
-  return path.join(bestDrive, 'LiquidDesk');
+  return 'D:\\LiquidDesk';
 }
 
 export function assertNonSystemDrivePath(targetPath: string): string {
   const trimmed = targetPath.trim();
   if (!trimmed) {
     throw new Error('路径不能为空');
-  }
-  if (isSystemDrivePath(trimmed)) {
-    throw new Error('自定义路径不能设置在 C 盘，请选择 D 盘、E 盘等其他磁盘目录');
   }
   return path.resolve(trimmed);
 }

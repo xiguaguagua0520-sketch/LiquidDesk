@@ -374,14 +374,14 @@ function registerIpcHandlers(): void {
 
   ipcMain.handle('dialog:pick-folder', async (event, defaultPath?: string) => {
     const win = BrowserWindow.fromWebContents(event.sender) || undefined;
-    const nonCDrives = listNonSystemDrives();
+    const drives = listNonSystemDrives();
     const safeDefault =
-      defaultPath && !isSystemDrivePath(defaultPath) && fs.existsSync(defaultPath)
+      defaultPath && fs.existsSync(defaultPath)
         ? defaultPath
-        : nonCDrives[0];
+        : drives[0];
 
     const result = await dialog.showOpenDialog(win ?? new BrowserWindow({ show: false }), {
-      title: '选择自定义文件夹路径（请选择非 C 盘目录）',
+      title: '选择自定义文件夹路径',
       defaultPath: safeDefault,
       properties: ['openDirectory', 'createDirectory']
     });

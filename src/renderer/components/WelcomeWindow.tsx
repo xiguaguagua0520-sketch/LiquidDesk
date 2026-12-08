@@ -7,15 +7,9 @@ interface WelcomeWindowProps {
   config: AppConfig;
 }
 
-function isCDrivePath(p: string): boolean {
-  return /^c:/i.test(p.trim());
-}
-
 export default function WelcomeWindow({ config }: WelcomeWindowProps) {
   const [drives, setDrives] = useState<string[]>([]);
-  const [rootFolder, setRootFolder] = useState(
-    isCDrivePath(config.dataRoot) ? 'E:\\LiquidDesk' : config.dataRoot
-  );
+  const [rootFolder, setRootFolder] = useState(config.dataRoot || 'D:\\LiquidDesk');
   const [unifyMoveMode, setUnifyMoveMode] = useState(true);
   const [migrateExisting, setMigrateExisting] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -24,22 +18,16 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
   useEffect(() => {
     void window.deskApi.listNonSystemDrives().then((list) => {
       setDrives(list);
-      if (isCDrivePath(rootFolder) && list.length > 0) {
-        setRootFolder(`${list[list.length - 1].replace(/[\\]+$/, '')}\\LiquidDesk`);
+      if (!rootFolder.trim() && list.length > 0) {
+        setRootFolder(`${list[0].replace(/[\\]+$/, '')}\\LiquidDesk`);
       }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const invalidCDrive = isCDrivePath(rootFolder);
-
   const handleConfirm = async () => {
     if (!rootFolder.trim()) {
       setErrorMsg('请选择路径');
-      return;
-    }
-    if (isCDrivePath(rootFolder)) {
-      setErrorMsg('不能使用 C 盘');
       return;
     }
     setSubmitting(true);
@@ -107,7 +95,7 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
               配置你的桌面空间
             </div>
             <div style={{ fontSize: 12, color: 'var(--lg-text-secondary)', lineHeight: 1.5 }}>
-              选择一个非 C 盘目录，拖入与自动整理的文件将统一归档于此
+              默认保存在 D 盘，也可自由选择任意磁盘目录作为统一收纳空间
             </div>
           </div>
 
@@ -124,7 +112,7 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
                     setErrorMsg(null);
                     setRootFolder(e.target.value);
                   }}
-                  placeholder="E:\LiquidDesk"
+                  placeholder="D:\LiquidDesk"
                 />
                 <button
                   type="button"
@@ -133,10 +121,6 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
                   onClick={async () => {
                     const picked = await window.deskApi.pickFolder(rootFolder);
                     if (picked) {
-                      if (isCDrivePath(picked)) {
-                        setErrorMsg('不能使用 C 盘，请选择其他磁盘目录');
-                        return;
-                      }
                       setErrorMsg(null);
                       setRootFolder(picked);
                     }
@@ -206,9 +190,9 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
             </div>
           </div>
 
-          {(invalidCDrive || errorMsg) && (
+          {errorMsg && (
             <div style={{ fontSize: 11.5, color: 'var(--lg-warn)', textAlign: 'center' }}>
-              {errorMsg || '不能使用 C 盘，请选择其他磁盘目录'}
+              {errorMsg}
             </div>
           )}
         </div>
@@ -232,7 +216,7 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
           </button>
           <button
             type="button"
-            disabled={submitting || invalidCDrive}
+            disabled={submitting}
             className="lg-btn lg-btn-accent"
             style={{ padding: '6px 18px' }}
             onClick={() => void handleConfirm()}
