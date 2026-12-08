@@ -1898,75 +1898,28 @@ export default function BoxWindow({ config, boxId }: BoxWindowProps) {
             </div>
 
             {draftType === 'temp' && (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 8,
-                    fontSize: 11.5
-                  }}
-                >
-                  <span style={{ color: 'var(--lg-text-secondary)' }}>保留期限</span>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                    <label
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 5,
-                        cursor: 'pointer',
-                        color: 'var(--lg-text)'
-                      }}
-                    >
-                      <input
-                        type="checkbox"
-                        className="lg-switch"
-                        checked={draftRetention <= 0}
-                        onChange={(e) => setDraftRetention(e.target.checked ? 0 : 7)}
-                      />
-                      <span>无限期</span>
-                    </label>
-                    {draftRetention > 0 && (
-                      <div style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-                        <input
-                          type="number"
-                          min={0}
-                          max={3650}
-                          className="lg-input"
-                          style={{ width: 64, padding: '4px 8px' }}
-                          value={draftRetention}
-                          onChange={(e) => setDraftRetention(Math.max(0, Number(e.target.value) || 0))}
-                        />
-                        <span style={{ color: 'var(--lg-text-secondary)' }}>天</span>
-                      </div>
-                    )}
-                  </div>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 11.5 }}>
+                <span style={{ color: 'var(--lg-text-secondary)' }}>归档路径</span>
+                <div style={{ display: 'flex', gap: 6, minWidth: 0 }}>
+                  <input
+                    className="lg-input"
+                    style={{ flex: 1, minWidth: 0 }}
+                    value={draftArchivePath}
+                    onChange={(e) => setDraftArchivePath(e.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="lg-btn"
+                    style={{ padding: '4px 9px', fontSize: 11, flexShrink: 0 }}
+                    onClick={async () => {
+                      const picked = await window.deskApi.pickFolder(draftArchivePath);
+                      if (picked) setDraftArchivePath(picked);
+                    }}
+                  >
+                    选择
+                  </button>
                 </div>
-
-                <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 11.5 }}>
-                  <span style={{ color: 'var(--lg-text-secondary)' }}>归档路径</span>
-                  <div style={{ display: 'flex', gap: 6, minWidth: 0 }}>
-                    <input
-                      className="lg-input"
-                      style={{ flex: 1, minWidth: 0 }}
-                      value={draftArchivePath}
-                      onChange={(e) => setDraftArchivePath(e.target.value)}
-                    />
-                    <button
-                      type="button"
-                      className="lg-btn"
-                      style={{ padding: '4px 9px', fontSize: 11, flexShrink: 0 }}
-                      onClick={async () => {
-                        const picked = await window.deskApi.pickFolder(draftArchivePath);
-                        if (picked) setDraftArchivePath(picked);
-                      }}
-                    >
-                      选择
-                    </button>
-                  </div>
-                </label>
-              </div>
+              </label>
             )}
 
             <label

@@ -149,8 +149,7 @@ export class FileService {
             const isShortcut = SHORTCUT_EXTS.has(ext);
             const displayName = formatDisplayName(entry.name, isDir);
             const ageDays = Math.max(0, Math.floor((now - stat.mtimeMs) / DAY_MS));
-            const isExpired =
-              box.type === 'temp' && box.retentionDays > 0 && ageDays >= box.retentionDays;
+            const isExpired = false;
             const iconDataUrl = await getFileIconDataUrl(fullPath, stat.mtimeMs, onThumbReady);
             const useCategory = box.groupByCategory ?? box.type === 'shortcut';
             let categoryMeta;

@@ -449,19 +449,6 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
                       >
                         浏览
                       </button>
-                      {newType === 'temp' && (
-                        <input
-                          type="number"
-                          min={0}
-                          max={3650}
-                          title="临时文件保留天数（0 = 无限期）"
-                          placeholder="0=无限期"
-                          className="lg-input"
-                          style={{ width: 82 }}
-                          value={newRetention}
-                          onChange={(e) => setNewRetention(Math.max(0, Number(e.target.value) || 0))}
-                        />
-                      )}
                     </div>
 
                     <div className="lg-row">
@@ -523,9 +510,7 @@ export default function SettingsWindow({ config }: SettingsWindowProps) {
                                 }}
                               >
                                 {box.type === 'temp'
-                                  ? box.retentionDays > 0
-                                    ? `临时盒 · 保留${box.retentionDays}天`
-                                    : '临时盒 · 无限期'
+                                  ? '临时盒'
                                   : box.type === 'shortcut'
                                   ? '快捷盒'
                                   : '直通盒'}

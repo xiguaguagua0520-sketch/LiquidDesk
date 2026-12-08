@@ -1,6 +1,6 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "publishedAt": "2026-12-08",
-  "notes": "1. 默认收纳目录调整为 D:\\LiquidDesk\n2. 放开自定义路径与归档路径的盘符限制，支持任意磁盘\n3. 切换远程更新源为直连 CDN 通道，解决 GitHub API 403 限流问题",
-  "downloadUrl": "https://github.com/xiguaguagua0520-sketch/LiquidDesk/releases/download/v1.0.1/LiquidDesk-Setup-1.0.1.exe"
+  "notes": "1. 移除临时盒保存期限与过期清理，所有临时文件永不过期、永不自动删除\n2. 切换远程更新源为免限流 CDN 清单（latest.json），彻底解决 GitHub API 403 报错\n3. 同步包含默认 D:\\LiquidDesk 路径与自定义路径无盘符限制",
+  "downloadUrl": "https://github.com/xiguaguagua0520-sketch/LiquidDesk/releases/download/v1.0.2/LiquidDesk-Setup-1.0.2.exe"
 }

@@ -128,7 +128,7 @@ function createInitialConfig(): AppConfig {
       sortBy: 'mtime',
       sortOrder: 'desc',
       accentColor: '#F59E0B',
-      retentionDays: 7,
+      retentionDays: 0,
       archivePath: path.join(dataRoot, '已归档临时文件'),
       order: 2
     }
@@ -230,7 +230,7 @@ function normalizeBox(raw: Partial<BoxConfig>, index: number, dataRoot: string, 
     sortBy: raw.sortBy || 'name',
     sortOrder: raw.sortOrder === 'desc' ? 'desc' : 'asc',
     accentColor: raw.accentColor || ACCENT_PALETTE[index % ACCENT_PALETTE.length],
-    retentionDays: typeof raw.retentionDays === 'number' ? raw.retentionDays : type === 'temp' ? 7 : 0,
+    retentionDays: 0,
     archivePath: raw.archivePath,
     groupByCategory: typeof raw.groupByCategory === 'boolean' ? raw.groupByCategory : type === 'shortcut',
     iconPx:
@@ -408,7 +408,7 @@ export class ConfigStore {
       sortBy: input.type === 'temp' ? 'mtime' : 'name',
       sortOrder: input.type === 'temp' ? 'desc' : 'asc',
       accentColor: input.accentColor || ACCENT_PALETTE[idx % ACCENT_PALETTE.length],
-      retentionDays: typeof input.retentionDays === 'number' ? input.retentionDays : input.type === 'temp' ? 7 : 0,
+      retentionDays: 0,
       archivePath,
       order: idx
     };
