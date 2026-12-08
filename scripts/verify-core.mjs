@@ -143,18 +143,21 @@ async function run() {
     fs.writeFileSync(path.join(scFolderNested, 'AppA.lnk'), 'stub', 'utf-8');
     assert.equal(matcher.isShortcutOnlyFolder(scFolderNested), false);
 
-    // 10. 测试自定义路径无盘符限制 + 默认优先 D:\LiquidDesk
+    // 10. 测试自定义路径无盘符限制 + 默认优先 D:\LiquidDeskData + 禁止选在软件安装目录内
     assert.equal(pathPolicy.isSystemDrivePath('C:\\Users\\test'), true);
     assert.equal(pathPolicy.isSystemDrivePath('c:/temp'), true);
-    assert.equal(pathPolicy.isSystemDrivePath('E:\\LiquidDesk'), false);
+    assert.equal(pathPolicy.isSystemDrivePath('E:\\LiquidDeskData'), false);
     assert.equal(pathPolicy.assertNonSystemDrivePath('C:\\MyDesk'), 'C:\\MyDesk');
-    assert.equal(pathPolicy.assertNonSystemDrivePath('D:\\LiquidDesk'), 'D:\\LiquidDesk');
+    assert.equal(pathPolicy.assertNonSystemDrivePath('D:\\LiquidDeskData'), 'D:\\LiquidDeskData');
+    assert.throws(() => pathPolicy.assertNonSystemDrivePath('D:\\LiquidDesk', 'D:\\LiquidDesk'));
+    assert.throws(() => pathPolicy.assertNonSystemDrivePath('D:\\LiquidDesk\\工作文档', 'D:\\LiquidDesk'));
+    assert.equal(pathPolicy.assertNonSystemDrivePath('D:\\LiquidDeskData', 'D:\\LiquidDesk'), 'D:\\LiquidDeskData');
     const defaultRoot = pathPolicy.getDefaultNonSystemRoot();
     if (fs.existsSync('D:\\')) {
-      assert.equal(defaultRoot, 'D:\\LiquidDesk');
+      assert.equal(defaultRoot, 'D:\\LiquidDeskData');
     }
 
-    console.log(JSON.stringify({ ok: true, testsPassed: 44, defaultRoot }));
+    console.log(JSON.stringify({ ok: true, testsPassed: 47, defaultRoot }));
   } finally {
     fs.rmSync(tmpRoot, { recursive: true, force: true });
   }

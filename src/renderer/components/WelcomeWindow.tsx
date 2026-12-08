@@ -9,7 +9,7 @@ interface WelcomeWindowProps {
 
 export default function WelcomeWindow({ config }: WelcomeWindowProps) {
   const [drives, setDrives] = useState<string[]>([]);
-  const [rootFolder, setRootFolder] = useState(config.dataRoot || 'D:\\LiquidDesk');
+  const [rootFolder, setRootFolder] = useState(config.dataRoot || 'D:\\LiquidDeskData');
   const [unifyMoveMode, setUnifyMoveMode] = useState(true);
   const [migrateExisting, setMigrateExisting] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -19,7 +19,7 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
     void window.deskApi.listNonSystemDrives().then((list) => {
       setDrives(list);
       if (!rootFolder.trim() && list.length > 0) {
-        setRootFolder(`${list[0].replace(/[\\]+$/, '')}\\LiquidDesk`);
+        setRootFolder(`${list[0].replace(/[\\]+$/, '')}\\LiquidDeskData`);
       }
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -112,7 +112,7 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
                     setErrorMsg(null);
                     setRootFolder(e.target.value);
                   }}
-                  placeholder="D:\LiquidDesk"
+                  placeholder="D:\LiquidDeskData"
                 />
                 <button
                   type="button"
@@ -136,7 +136,7 @@ export default function WelcomeWindow({ config }: WelcomeWindowProps) {
                   <div className="lg-segmented">
                     {drives.map((drv) => {
                       const cleanDrive = drv.replace(/[\\]+$/, '');
-                      const presetPath = `${cleanDrive}\\LiquidDesk`;
+                      const presetPath = `${cleanDrive}\\LiquidDeskData`;
                       const active = rootFolder.trim().toLowerCase() === presetPath.toLowerCase();
                       return (
                         <button

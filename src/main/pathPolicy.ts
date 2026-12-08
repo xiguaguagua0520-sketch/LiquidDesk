@@ -32,22 +32,48 @@ export function listNonSystemDrives(): string[] {
   return drives;
 }
 
+export function isInsideAppInstallDir(targetPath: string, installDirOverride?: string): boolean {
+  const trimmed = targetPath.trim();
+  if (!trimmed) return false;
+  let installDir = installDirOverride;
+  if (!installDir) {
+    // 仅在打包版（可执行文件位于独立安装目录）中校验安装目录隔离
+    const exeName = path.basename(process.execPath).toLowerCase();
+    if (exeName !== 'electron.exe' && exeName !== 'node.exe') {
+      installDir = path.dirname(process.execPath);
+    }
+  }
+  if (!installDir) return false;
+
+  const normTarget = path.resolve(trimmed).replace(/[\\/]+$/, '').toLowerCase();
+  const normInstall = path.resolve(installDir).replace(/[\\/]+$/, '').toLowerCase();
+  if (!normInstall || normInstall.length <= 3) return false; // 忽略盘符根目录
+  return (
+    normTarget === normInstall ||
+    normTarget.startsWith(`${normInstall}${path.sep}`) ||
+    normInstall.startsWith(`${normTarget}${path.sep}`)
+  );
+}
+
 export function getDefaultNonSystemRoot(): string {
-  // 默认优先使用 D:\LiquidDesk；若无 D 盘则回退到其他可用非系统盘或 C:\LiquidDesk
+  // 默认优先使用 D:\LiquidDeskData（与程序安装目录 LiquidDesk 名称隔离，避免覆盖升级冲突）
   if (fs.existsSync('D:\\')) {
-    return 'D:\\LiquidDesk';
+    return 'D:\\LiquidDeskData';
   }
   const drives = listNonSystemDrives();
   if (drives.length > 0) {
-    return path.join(drives[0], 'LiquidDesk');
+    return path.join(drives[0], 'LiquidDeskData');
   }
-  return 'D:\\LiquidDesk';
+  return 'D:\\LiquidDeskData';
 }
 
-export function assertNonSystemDrivePath(targetPath: string): string {
+export function assertNonSystemDrivePath(targetPath: string, installDirOverride?: string): string {
   const trimmed = targetPath.trim();
   if (!trimmed) {
     throw new Error('路径不能为空');
+  }
+  if (isInsideAppInstallDir(trimmed, installDirOverride)) {
+    throw new Error('不能将收纳目录放在软件安装目录内（更新覆盖安装时会清空程序目录），请选择独立文件夹，例如 D:\\LiquidDeskData');
   }
   return path.resolve(trimmed);
 }

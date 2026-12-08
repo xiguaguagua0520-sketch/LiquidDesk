@@ -263,13 +263,32 @@ export class ConfigStore {
       return initial;
     }
 
-    try {
-      const rawText = fs.readFileSync(filePath, 'utf-8');
-      const parsed = JSON.parse(rawText) as Partial<AppConfig>;
+    const parseConfigFile = (targetFile: string): Partial<AppConfig> | null => {
+      try {
+        if (!fs.existsSync(targetFile)) return null;
+        const rawText = fs.readFileSync(targetFile, 'utf-8').replace(/^\uFEFF/, '');
+        return JSON.parse(rawText) as Partial<AppConfig>;
+      } catch {
+        return null;
+      }
+    };
+
+    const backupFile = `${filePath}.bak`;
+    let parsed = parseConfigFile(filePath);
+    if (!parsed) {
+      // 主配置文件损坏时先备份损坏文件，再尝试从自动备份恢复，避免丢失原有路径配置
+      try {
+        fs.copyFileSync(filePath, `${filePath}.corrupt-${Date.now()}.bak`);
+      } catch {
+        // ignore
+      }
+      parsed = parseConfigFile(backupFile);
+    }
+
+    if (parsed) {
       const fallbackRoot = getDefaultNonSystemRoot();
       const dataRoot = parsed.dataRoot || fallbackRoot;
       const defaultTempRoot = parsed.defaultTempRoot || path.join(dataRoot, '临时文件');
-      const migratedFromC = false;
 
       const appearance: AppearanceConfig = {
         ...DEFAULT_APPEARANCE,
@@ -295,7 +314,7 @@ export class ConfigStore {
             : defaultOrg.rules
       };
 
-      const loaded: AppConfig = {
+      return {
         version: 1,
         setupCompleted: Boolean(parsed.setupCompleted),
         dataRoot,
@@ -304,20 +323,23 @@ export class ConfigStore {
         boxes,
         autoOrganize
       };
-      if (migratedFromC) {
-        this.writeToDisk(loaded);
-      }
-      return loaded;
-    } catch {
-      const fallback = createInitialConfig();
-      this.writeToDisk(fallback);
-      return fallback;
     }
+
+    const fallback = createInitialConfig();
+    this.writeToDisk(fallback);
+    return fallback;
   }
 
   private writeToDisk(cfg: AppConfig): void {
     const filePath = getConfigPath();
     ensureDirSync(path.dirname(filePath));
+    if (fs.existsSync(filePath)) {
+      try {
+        fs.copyFileSync(filePath, `${filePath}.bak`);
+      } catch {
+        // ignore backup error
+      }
+    }
     const tmpPath = `${filePath}.tmp`;
     fs.writeFileSync(tmpPath, JSON.stringify(cfg, null, 2), 'utf-8');
     fs.renameSync(tmpPath, filePath);
